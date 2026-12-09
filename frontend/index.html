@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Proctor — Class Scan Dashboard</title>
+<meta name="description" content="AI Proctor: a code-similarity and AI-authorship screening dashboard for online assessments." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="masthead">
+  <div class="masthead__inner">
+    <div class="brand">
+      <span class="brand__mark">AP</span>
+      <div class="brand__text">
+        <h1>AI Proctor</h1>
+        <p>Code-similarity &amp; AI-authorship screening</p>
+      </div>
+    </div>
+    <div class="masthead__meta">
+      <span class="status-badge" id="scan-status">Scan complete</span>
+      <span class="masthead__clock" id="run-id">Run #AE-4021</span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- Problem selector -->
+  <section class="toolbar" aria-label="choose assessment">
+    <div class="field">
+      <label for="problem-select" class="field__label">Assessment</label>
+      <select id="problem-select" class="field__control"></select>
+    </div>
+    <div class="toolbar__summary" id="class-summary"></div>
+  </section>
+
+  <!-- Results table -->
+  <section class="results">
+    <div class="results__head">
+      <h2>Class scan</h2>
+      <p class="results__note" id="rule-note"></p>
+    </div>
+    <div class="table-scroll">
+      <table class="scan-table" id="scan-table">
+        <thead>
+          <tr>
+            <th class="col-student">Student</th>
+            <th class="col-sim">Top match</th>
+            <th class="col-bug">Same bug</th>
+            <th class="col-ref">AI reference</th>
+            <th class="col-style">AI style</th>
+            <th class="col-action">Disposition</th>
+          </tr>
+        </thead>
+        <tbody id="scan-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Detail panel -->
+  <section class="panel" id="panel" hidden>
+    <header class="panel__head">
+      <div>
+        <span class="panel__kicker" id="panel-problem"></span>
+        <h2 id="panel-student"></h2>
+      </div>
+      <button class="panel__close" id="panel-close" aria-label="close detail">Close</button>
+    </header>
+    <div class="panel__grid" id="panel-checks"></div>
+    <div class="panel__report">
+      <h3>Review note</h3>
+      <p id="panel-report"></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p><strong>AI Proctor</strong> — strippable local screening pipeline. The system flags; a human decides.</p>
+  </footer>
+
+</main>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

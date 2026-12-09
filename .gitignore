@@ -1,0 +1,25 @@
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# runtime artifacts
+reviews.json
+*.log
+
+# llm caches (large, regenerable)
+evals/llm_cache.json
+problems/**/references/*.py
+
+# OS
+.DS_Store
+Thumbs.db
